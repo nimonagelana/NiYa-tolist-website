@@ -1,0 +1,132 @@
+/* --- FLOWERS & BACKGROUND --- */
+body {
+    background: #ffb88c; 
+    background: linear-gradient(135deg, #ff9e6d 0%, #ffb88c 100%);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Adding real flower images as background elements */
+body::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background-image: url('flower1.png'); /* Save a lavender/flower PNG here */
+    background-size: contain;
+    background-repeat: no-repeat;
+    bottom: -20px;
+    left: -30px;
+    opacity: 0.8;
+    z-index: 1;
+    transform: rotate(15deg);
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-image: url('flower2.png'); /* Save a wildflower PNG here */
+    background-size: contain;
+    background-repeat: no-repeat;
+    top: -10px;
+    right: -20px;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+/* --- LAYOUT --- */
+.dashboard-container {
+    display: flex;
+    gap: 25px;
+    width: 90%;
+    max-width: 1150px;
+    z-index: 10; /* Ensures content is ABOVE the flowers */
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.left-col { flex: 1; }
+.right-col { flex: 2; }
+
+/* --- BOLD CARD STYLING --- */
+.bold-card, .main-container-card {
+    background-color: #fbd8bc; 
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.05); 
+    border: 3px solid #ffffff; 
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    font-size: 1.4rem;
+    color: #444;
+    letter-spacing: 2px;
+}
+
+/* White board in Progress */
+.inner-display-box {
+    background: white;
+    border-radius: 20px;
+    height: 280px;
+}
+
+/* Quote Area with a small flower corner */
+.quote-section {
+    background-color: #fde2d0;
+    font-style: italic;
+    color: #a36b4f;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+}
+
+/* --- THE RIGHT SIDE --- */
+.main-container-card {
+    display: flex;
+    gap: 25px;
+    background-color: #fbd8bc;
+}
+
+.todo-bold-box {
+    flex: 1.4;
+    background: #ff9e6d; 
+    border-radius: 25px;
+    padding: 25px;
+    min-height: 450px;
+    border: 3px solid #ff7e3d; 
+    /* Adding a tiny flower detail to the top of the list */
+    background-image: url('flower2.png');
+    background-size: 50px;
+    background-repeat: no-repeat;
+    background-position: top right 10px;
+}
+
+.urgent-bold-box {
+    flex: 1;
+    background: #e9d1a1; 
+    border-radius: 25px;
+    padding: 25px;
+    border: 3px solid #d4b87b;
+}
+
+.urgent-title {
+    color: #d94e4e; 
+    font-weight: 800;
+}
